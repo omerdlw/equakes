@@ -1,0 +1,32 @@
+@theme {
+  --radius-*: initial;
+  --radius-mark: 3px;
+  --radius-thumb: 10px;
+  --radius-inset: 12px;
+  --radius-tile: 14px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --radius-sheet: 29px;
+  --radius-shell: 32px;
+  --shadow-*: initial;
+  --shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --aspect-poster: 2 / 3;
+  --aspect-banner: 2 / 1;
+  --container-measure: 62ch;
+  --container-measure-narrow: 44ch;
+}
+@theme inline {
+  --spacing-menu: min(20rem, var(--available-height, 20rem));
+}
+@theme static {
+  --spacing-control-xs: 1.5rem;
+  --spacing-control-sm: 2rem;
+  --spacing-control-md: 2.5rem;
+  --spacing-control-lg: 3rem;
+  --spacing-scroll-sm: min(52dvh, 24rem);
+  --spacing-scroll-lg: min(56dvh, 34rem);
+}

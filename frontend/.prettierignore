@@ -1,0 +1,5 @@
+src/**/__fixtures__/
+.next/
+next-env.d.ts
+public/icons.json
+docs/superpowers/

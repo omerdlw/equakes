@@ -1,0 +1,23 @@
+@layer base {
+  :root,
+  [data-page-scope] {
+    --_content-ground: var(--_light-ground);
+    --color-surface-raised: color-mix(
+      in srgb,
+      var(--_light-white) 5%,
+      var(--color-surface)
+    );
+    --color-surface-overlay: color-mix(
+      in srgb,
+      var(--_light-white) 8%,
+      var(--color-surface)
+    );
+    --color-scrim: color-mix(in srgb, var(--color-surface) 45%, transparent);
+    --color-fill: oklch(from var(--_light-white) l c h / 0.05);
+    --color-fill-hover: oklch(from var(--_light-white) l c h / 0.1);
+    --color-fill-pressed: oklch(from var(--_light-white) l c h / 0.15);
+    --color-border: oklch(from var(--_light-white) l c h / 0.06);
+    --color-border-strong: oklch(from var(--_light-white) l c h / 0.11);
+    --color-border-control: oklch(from var(--_light-white) l c h / 0.35);
+  }
+}

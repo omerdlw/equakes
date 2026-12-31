@@ -1,0 +1,98 @@
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+html[data-keyboard] [aria-roledescription="carousel"] > :focus-within {
+  clip-path: none !important;
+}
+
+[role="option"]:focus-visible {
+  animation: none;
+  outline-offset: -2px;
+}
+
+[role="listbox"]:focus-visible {
+  outline: none;
+}
+
+html:not([data-keyboard]) :is(input, textarea):focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes focus-in {
+    from {
+      outline-offset: 8px;
+    }
+  }
+  :focus-visible {
+    animation: focus-in var(--spring-touch-time) var(--spring-touch);
+  }
+}
+
+.skip-link {
+  background: var(--color-surface-overlay);
+  border-radius: 9999px;
+  color: var(--color-content);
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  position: fixed;
+  top: 1rem;
+  translate: 0 -200%;
+  z-index: 300;
+}
+.skip-link:focus-visible {
+  translate: none;
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  html {
+    background: var(--color-surface);
+  }
+
+  html::before {
+    background: var(--_light-fall);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    z-index: -1;
+  }
+
+  body {
+    background-image: var(--_light-pool);
+    background-repeat: no-repeat;
+    background-size: 100% 115vh;
+  }
+
+  * {
+    outline: 0 solid transparent;
+  }
+
+  @media (pointer: coarse) {
+    :where(.hit) {
+      position: relative;
+    }
+    .hit::before {
+      content: "";
+      inset: min(0px, calc((100% - 44px) / 2));
+      position: absolute;
+    }
+  }
+}
+
+* {
+  -ms-overflow-style: none;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}

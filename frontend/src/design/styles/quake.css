@@ -1,0 +1,98 @@
+@layer components {
+  :root {
+    --quake-fresh-duration: 2.4s;
+    --quake-pulse-duration: 2.618s;
+    --quake-pulse-size: 64px;
+  }
+
+  @keyframes quake-fresh {
+    from {
+      background-color: color-mix(
+        in oklab,
+        var(--color-accent) 22%,
+        transparent
+      );
+    }
+    to {
+      background-color: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-fresh] {
+      animation: quake-fresh var(--quake-fresh-duration) ease-out both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fresh] {
+      background-color: color-mix(
+        in oklab,
+        var(--color-accent) 14%,
+        transparent
+      );
+    }
+  }
+
+  @keyframes quake-pulse {
+    from {
+      opacity: 0.9;
+      scale: 0.12;
+    }
+    to {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  .quake-pulse {
+    pointer-events: none;
+    position: relative;
+    width: var(--quake-pulse-size);
+    height: var(--quake-pulse-size);
+  }
+
+  .quake-pulse::before,
+  .quake-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .quake-pulse::before,
+    .quake-pulse::after {
+      animation: quake-pulse var(--quake-pulse-duration)
+        cubic-bezier(0.236, 0.382, 0.146, 1) infinite;
+    }
+    .quake-pulse::after {
+      animation-delay: calc(var(--quake-pulse-duration) / 2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quake-pulse::before {
+      opacity: 0.6;
+      scale: 0.4;
+    }
+  }
+}
+
+html.reticle .quake-map [data-map-tip] {
+  display: none;
+}
+
+/* EQuakes' own roles: the magnitude grades, named beside Guffin's colours. */
+@theme inline {
+  --color-mag-minor: var(--color-content-secondary);
+  --color-mag-light: oklch(0.86 0.14 95);
+  --color-mag-moderate: var(--color-liked);
+  --color-mag-strong: var(--color-danger);
+}
+
+.ui-scene {
+  isolation: isolate;
+}

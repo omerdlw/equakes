@@ -1,0 +1,118 @@
+@layer components {
+  .ui-pop {
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--spring-touch-time) var(--spring-touch),
+      scale var(--spring-touch-time) var(--spring-touch);
+  }
+  .ui-pop:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.95;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-pop:is([data-starting-style], [data-ending-style]) {
+      scale: 1;
+    }
+  }
+
+  .ui-sheet {
+    opacity: 0;
+    transition-duration: var(--spring-touch-time);
+    transition-property: transform, width, height, opacity, background-color;
+    transition-timing-function: var(--spring-touch);
+  }
+  .ui-sheet[data-on="true"] {
+    opacity: 1;
+  }
+  [data-entrance]:not([data-scene-phase="entered"]) .ui-sheet[data-rest] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-sheet {
+      transition-property: opacity;
+    }
+  }
+
+  .ui-thumb {
+    transition-duration: var(--spring-snappy-time);
+    transition-property: translate, scale, width, opacity, background-color;
+    transition-timing-function: var(--spring-snappy);
+  }
+
+  @keyframes page-focus {
+    from {
+      filter: blur(var(--enter-blur, 12px));
+    }
+  }
+  @keyframes page-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* The page arrives in the blocks directly under main. Do not select by
+     data-part alone: every SDK component carries one. */
+  /* stylelint-disable declaration-property-value-disallowed-list */
+  [data-entrance]:not([data-scene-phase="entered"])
+    > main
+    > :not([data-part="backdrop"]),
+  [data-enter] {
+    animation:
+      page-focus var(--enter-duration, 2.8s)
+        var(--enter-ease, cubic-bezier(0.35, 0.35, 0.2, 1))
+        calc(
+          var(--enter-delay, 0.35s) + min(var(--i, 0), 8) *
+            var(--enter-step, 0.09s)
+        )
+        backwards,
+      page-fade var(--enter-fade, 2.2s)
+        var(--enter-fade-ease, cubic-bezier(0.4, 0, 0.2, 1))
+        calc(
+          var(--enter-delay, 0.35s) + min(var(--i, 0), 8) *
+            var(--enter-step, 0.09s)
+        )
+        backwards;
+  }
+  /* stylelint-enable declaration-property-value-disallowed-list */
+  html[data-hand-light]
+    [data-entrance]:not([data-scene-phase="entered"])
+    > main
+    > :not([data-part="backdrop"]) {
+    animation: none;
+    opacity: 0;
+  }
+  [data-entrance]:not([data-scene-phase="entered"]):has(
+      [data-backdrop]:not([data-ready])
+    )
+    > main
+    > :not([data-part="backdrop"]) {
+    animation: none;
+    opacity: 0;
+  }
+  @keyframes part-arrive {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  [data-swap],
+  [data-swap-children] > *,
+  [data-section="view"]:not([hidden]) {
+    animation: part-arrive var(--spring-touch-time) var(--spring-touch)
+      backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-entrance] > main > :not([data-part="backdrop"]),
+    [data-enter],
+    [data-swap],
+    [data-swap-children] > *,
+    [data-section="view"] {
+      animation: none;
+    }
+    [data-entrance]:has([data-backdrop]:not([data-ready]))
+      > main
+      > :not([data-part="backdrop"]) {
+      opacity: 1;
+    }
+  }
+}

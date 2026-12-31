@@ -1,0 +1,73 @@
+@utility cut-whole {
+  mask-image: linear-gradient(black, black);
+}
+
+@layer components {
+  [data-cinematic] .ui-slide {
+    container-type: inline-size;
+  }
+  [data-cinematic] .ui-slide .aspect-video {
+    aspect-ratio: auto;
+    height: round(100cqw * 9 / 16, 1px);
+  }
+  [data-cinematic] .ui-slide .aspect-\[2\/3\] {
+    aspect-ratio: auto;
+    height: round(100cqw * 3 / 2, 1px);
+  }
+}
+
+@layer components {
+  html {
+    overflow-anchor: none;
+  }
+
+  [data-cinematic] ::selection {
+    background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+  }
+
+  .cine-drawer {
+    transition:
+      opacity var(--spring-snappy-time) var(--spring-snappy),
+      translate var(--spring-snappy-time) var(--spring-snappy);
+  }
+
+  .cine-card [data-slot="dim"] {
+    transition: opacity var(--spring-snappy-time) var(--spring-snappy);
+  }
+  .cine-card:hover [data-slot="dim"],
+  [data-active] .cine-card [data-slot="dim"] {
+    opacity: 0;
+  }
+}
+
+@utility split-pane {
+  width: 100%;
+  translate: 0 0;
+  transition: translate var(--spring-smooth-time) var(--spring-smooth);
+  @starting-style {
+    translate: 100% 0;
+  }
+  @media (width >= 64rem) {
+    width: min(30rem, 40vw);
+  }
+}
+
+@layer components {
+  #main {
+    transition: padding-inline-end var(--spring-smooth-time)
+      var(--spring-smooth);
+  }
+
+  @media (width >= 64rem) {
+    html[data-split] #main {
+      padding-inline-end: min(30rem, 40vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #main,
+    .split-pane {
+      transition: none;
+    }
+  }
+}

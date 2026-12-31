@@ -1,0 +1,34 @@
+@layer base {
+  :root {
+    --soft-time: var(--spring-touch-time);
+    --soft-ease: var(--spring-touch);
+    --soft-props:
+      color, background-color, border-color, text-decoration-color, fill,
+      stroke, box-shadow;
+  }
+  :where(
+    button,
+    a[href],
+    summary,
+    label,
+    select,
+    input,
+    textarea,
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="option"],
+    [role="menuitem"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [class*="hover:"]
+  ) {
+    transition-property: var(--soft-props);
+    transition-duration: var(--soft-time);
+    transition-timing-function: var(--soft-ease);
+  }
+  :where([class*="hover:opacity"]) {
+    transition-property: var(--soft-props), opacity;
+  }
+}

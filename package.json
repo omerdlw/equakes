@@ -1,0 +1,24 @@
+{
+  "name": "equakes-repo",
+  "private": true,
+  "scripts": {
+    "dev": "sh scripts/dev.sh",
+    "test": "cd backend && go test ./... && npm test --prefix ../frontend",
+    "build": "cd backend && go build -o data/api ./cmd/api && npm run build --prefix ../frontend",
+    "check:changelog": "node scripts/release-notes.mjs",
+    "check:frontend": "cd frontend && npm run format:check && npm run lint && npm run typecheck",
+    "check:backend": "cd backend && test -z \"$(gofmt -l .)\" && go vet ./...",
+    "verify": "npm run check:changelog && npm run check:backend && npm run check:frontend && npm test && npm run build"
+  },
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Ömer Deliavcı",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omerdlw/equakes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/omerdlw/equakes/issues"
+  },
+  "homepage": "https://github.com/omerdlw/equakes#readme"
+}

@@ -1,0 +1,55 @@
+@theme {
+  --blur-pane: 4px;
+  --shadow-floating:
+    0 0 0 0.5px oklch(0 0 0 / 0.25), 0 8px 32px -4px oklch(0 0 0 / 0.3),
+    0 24px 64px -20px oklch(0 0 0 / 0.45);
+}
+
+/* The SDK's colours are the product's own. */
+:root.ui-dark,
+.ui-dark [data-page-scope],
+.ui-dark .pane {
+  --color-ui-background: var(--color-surface);
+  --color-ui-foreground: var(--color-content);
+  --color-ui-foreground-muted: var(--color-content-secondary);
+  --color-ui-control: var(--color-fill);
+  --color-ui-control-hover: var(--color-fill-hover);
+  --color-ui-control-active: var(--color-fill-pressed);
+  --color-ui-raised: color-mix(in oklab, var(--color-content) 16%, transparent);
+  --color-ui-overlay: var(--color-surface-overlay);
+  --color-ui-border: var(--color-border);
+  --color-ui-border-strong: var(--color-border-strong);
+  --color-ui-primary: var(--color-action);
+  --color-ui-primary-hover: var(--color-action-hover);
+  --color-ui-primary-foreground: var(--color-content-inverse);
+  --color-ui-danger: var(--color-danger);
+  --color-ui-ring: var(--color-focus);
+}
+
+/* A see-through surface over a slight blur. */
+@utility pane {
+  --pane-fill: oklch(from var(--color-surface) l c h / 0.65);
+
+  background-color: var(--pane-fill);
+
+  -webkit-backdrop-filter: blur(var(--blur-pane));
+  backdrop-filter: blur(var(--blur-pane));
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    --pane-fill: var(--color-surface-overlay);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@layer components {
+  .pane {
+    position: relative;
+  }
+
+  @media (hover: hover) {
+    :is(a, button).pane:hover {
+      background-image: linear-gradient(var(--color-fill-hover) 0 0);
+    }
+  }
+}

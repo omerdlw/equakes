@@ -1,0 +1,56 @@
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+
+@font-face {
+  font-display: swap;
+  font-family: "Zuume";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/zuume-bold.woff2") format("woff2");
+}
+
+@font-face {
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  font-family: "Geist Fallback";
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+  src: local("Arial");
+}
+
+@font-face {
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  font-family: "Newsreader Fallback";
+  line-gap-override: 0%;
+  size-adjust: 105.48%;
+  src: local("Times New Roman");
+}
+
+@font-face {
+  ascent-override: 125.55%;
+  descent-override: 29.62%;
+  font-family: "Zuume Fallback";
+  line-gap-override: 0%;
+  size-adjust: 70.89%;
+  src: local("Arial");
+}
+
+@font-face {
+  ascent-override: 64.81%;
+  descent-override: 17.6%;
+  font-family: "Ultra Fallback";
+  line-gap-override: 0%;
+  size-adjust: 155.65%;
+  src: local("Times New Roman");
+}
+
+body {
+  --font-geist: "Geist Variable", "Geist Fallback";
+  --font-newsreader: "Newsreader Variable", "Newsreader Fallback";
+  --font-rating: "Ultra", "Ultra Fallback";
+  --font-zuume: "Zuume", "Zuume Fallback";
+
+  font-family: var(--font-geist);
+}

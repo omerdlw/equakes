@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@source "../../node_modules/@omerdlw/core/dist";
+
+@import "../design/styles/index.css";

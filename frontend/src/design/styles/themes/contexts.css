@@ -1,0 +1,35 @@
+@layer base {
+  :is(.dock-root, .pane),
+  :where(.dock-root, .pane) [data-page-scope] {
+    --color-fill: color-mix(in oklab, white 6%, transparent);
+    --color-fill-hover: color-mix(in oklab, white 10%, transparent);
+    --color-fill-pressed: color-mix(in oklab, white 14%, transparent);
+    --color-border: oklch(from var(--_light-white) l c h / 0.08);
+    --color-border-strong: oklch(from var(--_light-white) l c h / 0.12);
+    --color-border-control: oklch(from var(--_light-white) l c h / 0.35);
+  }
+
+  .on-media {
+    --color-fill: oklch(from var(--_light-white) l c h / 0.1);
+    --color-fill-hover: oklch(from var(--_light-white) l c h / 0.15);
+    --color-fill-pressed: oklch(from var(--_light-white) l c h / 0.2);
+    --color-border: oklch(from var(--_light-white) l c h / 0.06);
+    --color-border-strong: oklch(from var(--_light-white) l c h / 0.11);
+    --color-border-control: oklch(from var(--_light-white) l c h / 0.35);
+  }
+
+  @media (prefers-contrast: more) {
+    :root,
+    [data-page-scope],
+    .dock-root,
+    .pane,
+    .on-media {
+      --color-fill: oklch(from var(--_light-white) l c h / 0.05);
+      --color-fill-hover: oklch(from var(--_light-white) l c h / 0.1);
+      --color-fill-pressed: oklch(from var(--_light-white) l c h / 0.15);
+      --color-border: oklch(from var(--_light-white) l c h / 0.35);
+      --color-border-strong: oklch(from var(--_light-white) l c h / 0.35);
+      --color-border-control: oklch(from var(--_light-white) l c h / 0.5);
+    }
+  }
+}

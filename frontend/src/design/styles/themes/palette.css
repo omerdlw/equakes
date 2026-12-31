@@ -1,0 +1,27 @@
+@layer base {
+  :root,
+  [data-page-scope] {
+    --color-action: color-mix(
+      in oklab,
+      var(--color-accent) 14%,
+      var(--color-content)
+    );
+    --color-action-hover: color-mix(
+      in oklab,
+      var(--color-action) 90%,
+      transparent
+    );
+
+    --color-watched: oklch(0.74 0.17 147);
+    --color-listed: oklch(0.748 0.152 232);
+    --color-liked: oklch(0.769 0.164 59);
+    --color-rated: oklch(0.761 0.156 84);
+    --color-danger: oklch(0.773 0.133 22);
+  }
+}
+
+@layer base {
+  body {
+    font-weight: var(--font-weight-normal);
+  }
+}
